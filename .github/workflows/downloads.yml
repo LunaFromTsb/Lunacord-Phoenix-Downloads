@@ -1,0 +1,35 @@
+name: Sync Windows downloads
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: downloads
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Read GitHub release asset counts
+        run: python sync_downloads.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Save changed counts
+        shell: bash
+        run: |
+          git add data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Windows installer download counts'
+          git push
