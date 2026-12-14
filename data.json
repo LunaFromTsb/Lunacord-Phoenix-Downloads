@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_repository": "LunaFromTsb/Lunacord-Phoenix",
   "metric": "github_windows_installer_downloads",
-  "downloads": 28,
+  "downloads": 29,
   "completion_verified": false,
   "assets": [
     {
@@ -15,8 +15,8 @@
       "id": 876681815,
       "release": "v1.0.7",
       "name": "lunacord-phoenix-installer_1.0.7_x64-setup.exe",
-      "downloads": 4
+      "downloads": 5
     }
   ],
-  "updated_at": "2026-12-13T23:01:04.045161+00:00"
+  "updated_at": "2026-12-14T00:05:17.688299+00:00"
 }
